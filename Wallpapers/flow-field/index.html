@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Flow Field</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #07070b; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Flow Field: thousands of particles follow invisible currents and leave silky trails.
+// The mouse stirs a whirlpool. MIT License.
+const settings = { count: 2600, speed: 1, trail: 0.06, palette: 0 };
+
+function livelyPropertyListener(name, value) {
+  switch (name) {
+    case 'count': settings.count = value; seed(); break;
+    case 'speed': settings.speed = value; break;
+    case 'trail': settings.trail = (100 - value) / 1000 + 0.01; break;
+    case 'palette': settings.palette = value; break;
+  }
+}
+
+const palettes = [
+  [[255, 120, 90], [255, 200, 120], [120, 200, 255]],
+  [[120, 255, 210], [80, 160, 255], [200, 120, 255]],
+  [[240, 240, 240], [170, 180, 200], [110, 120, 140]],
+  [[255, 90, 160], [255, 180, 80], [255, 240, 200]],
+];
+
+// Small 3D value noise, smooth enough for currents.
+const perm = new Uint8Array(512);
+(function () {
+  const p = Array.from({ length: 256 }, (_, i) => i);
+  for (let i = 255; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+  for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+})();
+function fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function grad(h, x, y, z) {
+  const u = h < 8 ? x : y, v = h < 4 ? y : (h === 12 || h === 14 ? x : z);
+  return ((h & 1) ? -u : u) + ((h & 2) ? -v : v);
+}
+function noise(x, y, z) {
+  const X = Math.floor(x) & 255, Y = Math.floor(y) & 255, Z = Math.floor(z) & 255;
+  x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z);
+  const u = fade(x), v = fade(y), w = fade(z);
+  const A = perm[X] + Y, AA = perm[A] + Z, AB = perm[A + 1] + Z;
+  const B = perm[X + 1] + Y, BA = perm[B] + Z, BB = perm[B + 1] + Z;
+  return lerp(
+    lerp(lerp(grad(perm[AA] & 15, x, y, z), grad(perm[BA] & 15, x - 1, y, z), u),
+         lerp(grad(perm[AB] & 15, x, y - 1, z), grad(perm[BB] & 15, x - 1, y - 1, z), u), v),
+    lerp(lerp(grad(perm[AA + 1] & 15, x, y, z - 1), grad(perm[BA + 1] & 15, x - 1, y, z - 1), u),
+         lerp(grad(perm[AB + 1] & 15, x, y - 1, z - 1), grad(perm[BB + 1] & 15, x - 1, y - 1, z - 1), u), v), w);
+}
+
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let width = 0, height = 0, scale = 1;
+let particles = [];
+const mouse = { x: -9999, y: -9999, active: 0 };
+
+function particle() {
+  return { x: Math.random() * width, y: Math.random() * height, life: Math.random() * 300, tone: Math.random() };
+}
+
+function seed() {
+  particles = Array.from({ length: settings.count }, particle);
+}
+
+function resize() {
+  scale = Math.min(devicePixelRatio || 1, 2);
+  width = innerWidth;
+  height = innerHeight;
+  canvas.width = Math.floor(width * scale);
+  canvas.height = Math.floor(height * scale);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.fillStyle = '#07070b';
+  ctx.fillRect(0, 0, width, height);
+  seed();
+}
+addEventListener('resize', resize);
+addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = 1; });
+resize();
+
+let last = performance.now(), time = 0;
+function frame(now) {
+  const dt = Math.min(now - last, 50) / 16.67 * settings.speed;
+  last = now;
+  time += dt * 0.0016;
+  mouse.active *= 0.995;
+
+  ctx.fillStyle = `rgba(7, 7, 11, ${settings.trail})`;
+  ctx.fillRect(0, 0, width, height);
+
+  const palette = palettes[settings.palette] || palettes[0];
+  const zoom = 0.0018;
+  ctx.lineWidth = 1;
+  for (const p of particles) {
+    let angle = noise(p.x * zoom, p.y * zoom, time) * Math.PI * 4;
+    const dx = p.x - mouse.x, dy = p.y - mouse.y;
+    const distance = Math.hypot(dx, dy);
+    if (distance < 220 && mouse.active > 0.05) {
+      const swirl = Math.atan2(dy, dx) + Math.PI / 2;
+      const strength = (1 - distance / 220) * mouse.active;
+      angle = angle * (1 - strength) + swirl * strength;
+    }
+    const nx = p.x + Math.cos(angle) * 1.4 * dt;
+    const ny = p.y + Math.sin(angle) * 1.4 * dt;
+    const c = p.tone < 0.45 ? palette[0] : p.tone < 0.85 ? palette[1] : palette[2];
+    ctx.strokeStyle = `rgba(${c[0]}, ${c[1]}, ${c[2]}, 0.55)`;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(nx, ny);
+    ctx.stroke();
+    p.x = nx;
+    p.y = ny;
+    p.life -= dt;
+    if (p.life <= 0 || p.x < 0 || p.x > width || p.y < 0 || p.y > height) {
+      Object.assign(p, particle());
+      p.life = 200 + Math.random() * 300;
+    }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

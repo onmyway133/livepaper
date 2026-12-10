@@ -1,0 +1,37 @@
+{
+  "colorA": {
+    "type": "color",
+    "value": "#FF731A",
+    "text": "Top color"
+  },
+  "colorB": {
+    "type": "color",
+    "value": "#E61A73",
+    "text": "Bottom color"
+  },
+  "blobs": {
+    "type": "slider",
+    "value": 9,
+    "min": 3,
+    "max": 14,
+    "step": 1,
+    "text": "Blobs"
+  },
+  "speed": {
+    "type": "slider",
+    "value": 1,
+    "min": 0,
+    "max": 4,
+    "step": 0.1,
+    "text": "Speed"
+  },
+  "quality": {
+    "type": "slider",
+    "value": 75,
+    "min": 30,
+    "max": 100,
+    "step": 5,
+    "text": "Render quality",
+    "help": "Lower uses less GPU on large displays."
+  }
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Night Rain</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #05070c; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Night Rain: rain falls past blurred city lights, with the odd flash of lightning. MIT License.
+const settings = { intensity: 1, wind: 0.25, lightning: true, speed: 1 };
+
+function livelyPropertyListener(name, value) {
+  switch (name) {
+    case 'intensity': settings.intensity = value / 100; seedDrops(); break;
+    case 'wind': settings.wind = value / 100; break;
+    case 'lightning': settings.lightning = value; break;
+    case 'speed': settings.speed = value; break;
+  }
+}
+
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const city = document.createElement('canvas');
+let width = 0, height = 0, scale = 1;
+let drops = [], splashes = [];
+let flash = 0, nextFlash = 6;
+
+function paintCity() {
+  city.width = canvas.width;
+  city.height = canvas.height;
+  const g = city.getContext('2d');
+  g.setTransform(scale, 0, 0, scale, 0, 0);
+  const sky = g.createLinearGradient(0, 0, 0, height);
+  sky.addColorStop(0, '#04060B');
+  sky.addColorStop(0.7, '#0B1220');
+  sky.addColorStop(1, '#141A26');
+  g.fillStyle = sky;
+  g.fillRect(0, 0, width, height);
+
+  const colors = ['255, 176, 92', '255, 214, 150', '120, 190, 255', '255, 110, 120', '180, 255, 220'];
+  g.filter = `blur(${Math.round(Math.min(width, height) * 0.012)}px)`;
+  for (let i = 0; i < 160; i++) {
+    const x = Math.random() * width;
+    const y = height * (0.35 + Math.pow(Math.random(), 0.7) * 0.6);
+    const r = 6 + Math.random() * Math.min(width, height) * 0.035;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const light = g.createRadialGradient(x, y, 0, x, y, r);
+    light.addColorStop(0, `rgba(${color}, ${0.35 + Math.random() * 0.4})`);
+    light.addColorStop(1, `rgba(${color}, 0)`);
+    g.fillStyle = light;
+    g.beginPath();
+    g.arc(x, y, r, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.filter = 'none';
+}
+
+function drop(anywhere) {
+  const depth = Math.random();
+  return {
+    x: Math.random() * (width + 400) - 200,
+    y: anywhere ? Math.random() * height : -Math.random() * 200,
+    depth,
+    length: 10 + depth * 28,
+    speed: 9 + depth * 16
+  };
+}
+
+function seedDrops() {
+  const count = Math.round(700 * settings.intensity * (width * height) / (1440 * 900));
+  drops = Array.from({ length: count }, () => drop(true));
+}
+
+function resize() {
+  scale = Math.min(devicePixelRatio || 1, 2);
+  width = innerWidth;
+  height = innerHeight;
+  canvas.width = Math.floor(width * scale);
+  canvas.height = Math.floor(height * scale);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  paintCity();
+  seedDrops();
+}
+addEventListener('resize', resize);
+resize();
+
+let last = performance.now(), time = 0;
+function frame(now) {
+  const dt = Math.min(now - last, 50) / 16.67 * settings.speed;
+  last = now;
+  time += dt / 60;
+
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(city, 0, 0);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+  if (settings.lightning) {
+    nextFlash -= dt / 60;
+    if (nextFlash <= 0) {
+      flash = 1;
+      nextFlash = 8 + Math.random() * 18;
+    }
+  }
+  if (flash > 0) {
+    const flicker = flash > 0.6 ? (Math.random() > 0.5 ? 1 : 0.4) : flash;
+    ctx.fillStyle = `rgba(200, 215, 255, ${0.22 * flicker})`;
+    ctx.fillRect(0, 0, width, height);
+    flash = Math.max(0, flash - 0.025 * dt);
+  }
+
+  const wind = settings.wind * 6;
+  ctx.lineCap = 'round';
+  for (const d of drops) {
+    d.y += d.speed * dt;
+    d.x += wind * (0.5 + d.depth) * dt;
+    if (d.y > height) {
+      if (d.depth > 0.6 && splashes.length < 200) {
+        splashes.push({ x: d.x, y: height - Math.random() * 8, age: 0 });
+      }
+      Object.assign(d, drop(false));
+    }
+    ctx.strokeStyle = `rgba(190, 210, 240, ${0.12 + d.depth * 0.35})`;
+    ctx.lineWidth = 0.6 + d.depth * 1.2;
+    ctx.beginPath();
+    ctx.moveTo(d.x, d.y);
+    ctx.lineTo(d.x - wind * d.length * 0.08, d.y - d.length);
+    ctx.stroke();
+  }
+
+  ctx.strokeStyle = 'rgba(200, 220, 255, 0.35)';
+  ctx.lineWidth = 1;
+  splashes = splashes.filter(s => {
+    s.age += dt;
+    const radius = s.age * 0.8;
+    ctx.globalAlpha = Math.max(0, 1 - s.age / 14);
+    ctx.beginPath();
+    ctx.ellipse(s.x, s.y, radius * 2, radius * 0.5, 0, Math.PI, 0);
+    ctx.stroke();
+    return s.age < 14;
+  });
+  ctx.globalAlpha = 1;
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

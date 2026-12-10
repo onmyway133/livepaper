@@ -1,0 +1,28 @@
+{
+  "speed": {
+    "type": "slider",
+    "value": 1,
+    "min": 0,
+    "max": 5,
+    "step": 0.1,
+    "text": "Speed"
+  },
+  "count": {
+    "type": "slider",
+    "value": 900,
+    "min": 200,
+    "max": 2500,
+    "step": 50,
+    "text": "Stars"
+  },
+  "tint": {
+    "type": "color",
+    "value": "#9DC4FF",
+    "text": "Star color"
+  },
+  "trails": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Motion trails"
+  }
+}

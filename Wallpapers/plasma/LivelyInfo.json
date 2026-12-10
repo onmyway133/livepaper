@@ -1,0 +1,21 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Plasma",
+  "Desc": "The demoscene classic: waves of color rolling into each other, with an optional pixel look.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "retro",
+    "demoscene",
+    "webgl",
+    "interactive"
+  ],
+  "Version": 1,
+  "Category": "Retro"
+}

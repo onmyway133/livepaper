@@ -1,0 +1,21 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Silk",
+  "Desc": "Folds of fabric drift and catch the light, lit from where your pointer is.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "abstract",
+    "fabric",
+    "webgl",
+    "interactive"
+  ],
+  "Version": 1,
+  "Category": "Abstract"
+}

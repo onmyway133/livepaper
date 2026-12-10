@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Soft Blobs</title>
+<style>
+  /* Soft Blobs: blurred shapes drift and blend. Pure CSS, no script needed to animate. MIT License. */
+  :root {
+    --base: #0D0B1A;
+    --a: #FF6B9A;
+    --b: #7C5CFF;
+    --c: #23D5C6;
+    --d: #FFB347;
+    --speed: 1;
+  }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--base); }
+  .stage {
+    position: fixed;
+    inset: 0;
+    filter: blur(calc(6vmin + 30px)) saturate(1.2);
+  }
+  .blob {
+    position: absolute;
+    width: 55vmax;
+    height: 55vmax;
+    border-radius: 42% 58% 61% 39% / 45% 41% 59% 55%;
+    mix-blend-mode: screen;
+    opacity: 0.75;
+    animation: drift calc(28s / var(--speed)) ease-in-out infinite alternate,
+               morph calc(14s / var(--speed)) ease-in-out infinite alternate;
+  }
+  .a { background: var(--a); left: -10vmax; top: -15vmax; }
+  .b { background: var(--b); right: -15vmax; top: 0; animation-delay: -6s, -3s; animation-duration: calc(34s / var(--speed)), calc(17s / var(--speed)); }
+  .c { background: var(--c); left: 20vw; bottom: -25vmax; animation-delay: -12s, -8s; animation-duration: calc(40s / var(--speed)), calc(19s / var(--speed)); }
+  .d { background: var(--d); right: 10vw; bottom: -10vmax; width: 35vmax; height: 35vmax; animation-delay: -20s, -5s; animation-duration: calc(31s / var(--speed)), calc(12s / var(--speed)); opacity: 0.55; }
+
+  @keyframes drift {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    33% { transform: translate(18vw, 10vh) rotate(60deg) scale(1.15); }
+    66% { transform: translate(-8vw, 22vh) rotate(130deg) scale(0.9); }
+    100% { transform: translate(12vw, -6vh) rotate(200deg) scale(1.05); }
+  }
+  @keyframes morph {
+    0% { border-radius: 42% 58% 61% 39% / 45% 41% 59% 55%; }
+    50% { border-radius: 61% 39% 35% 65% / 58% 62% 38% 42%; }
+    100% { border-radius: 38% 62% 54% 46% / 35% 55% 45% 65%; }
+  }
+  /* A fine grain keeps large soft areas from banding. */
+  .grain {
+    position: fixed;
+    inset: 0;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="blob a"></div>
+  <div class="blob b"></div>
+  <div class="blob c"></div>
+  <div class="blob d"></div>
+</div>
+<div class="grain"></div>
+<script>
+const palettes = [
+  ['#0D0B1A', '#FF6B9A', '#7C5CFF', '#23D5C6', '#FFB347'],
+  ['#05121A', '#00C2A8', '#0077FF', '#8BE9FD', '#1B998B'],
+  ['#1A0B0B', '#FF5E3A', '#FF9F1C', '#FFD166', '#EF476F'],
+  ['#F3EFE8', '#F4A6A6', '#A6C8F4', '#B8E0D2', '#F7D9A6'],
+];
+
+function livelyPropertyListener(name, value) {
+  const root = document.documentElement.style;
+  if (name === 'palette') {
+    const p = palettes[value] || palettes[0];
+    ['--base', '--a', '--b', '--c', '--d'].forEach((key, i) => root.setProperty(key, p[i]));
+    document.querySelectorAll('.blob').forEach(blob => blob.style.mixBlendMode = value === 3 ? 'multiply' : 'screen');
+  }
+  if (name === 'speed') root.setProperty('--speed', value);
+}
+</script>
+</body>
+</html>

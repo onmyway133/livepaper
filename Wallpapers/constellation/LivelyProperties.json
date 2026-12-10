@@ -1,0 +1,31 @@
+{
+  "color": {
+    "type": "color",
+    "value": "#8FB3FF",
+    "text": "Color"
+  },
+  "count": {
+    "type": "slider",
+    "value": 130,
+    "min": 40,
+    "max": 300,
+    "step": 5,
+    "text": "Points"
+  },
+  "distance": {
+    "type": "slider",
+    "value": 150,
+    "min": 60,
+    "max": 260,
+    "step": 5,
+    "text": "Link distance"
+  },
+  "speed": {
+    "type": "slider",
+    "value": 1,
+    "min": 0,
+    "max": 3,
+    "step": 0.1,
+    "text": "Speed"
+  }
+}

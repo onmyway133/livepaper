@@ -1,0 +1,21 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Fireflies",
+  "Desc": "Fireflies blink over a meadow at dusk and scatter when the pointer comes close.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "nature",
+    "night",
+    "canvas",
+    "interactive"
+  ],
+  "Version": 1,
+  "Category": "Nature"
+}

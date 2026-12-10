@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Warp Drive</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Warp Drive: stars stream past as streaks; the ship steers toward the mouse. MIT License.
+const settings = { speed: 1, count: 900, tint: '#9DC4FF', trails: true };
+
+function livelyPropertyListener(name, value) {
+  switch (name) {
+    case 'speed': settings.speed = value; break;
+    case 'count': settings.count = value; seed(); break;
+    case 'tint': settings.tint = value; break;
+    case 'trails': settings.trails = value; break;
+  }
+}
+
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let width = 0, height = 0, scale = 1;
+let stars = [];
+const center = { x: 0, y: 0 }, target = { x: 0, y: 0 };
+
+function resize() {
+  scale = Math.min(devicePixelRatio || 1, 2);
+  width = innerWidth;
+  height = innerHeight;
+  canvas.width = Math.floor(width * scale);
+  canvas.height = Math.floor(height * scale);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  center.x = target.x = width / 2;
+  center.y = target.y = height / 2;
+}
+
+function star(fresh) {
+  return {
+    x: (Math.random() - 0.5) * 2,
+    y: (Math.random() - 0.5) * 2,
+    z: fresh ? Math.random() : 1,
+    pz: 0,
+    hue: Math.random()
+  };
+}
+
+function seed() {
+  stars = Array.from({ length: settings.count }, () => star(true));
+  stars.forEach(s => s.pz = s.z);
+}
+
+addEventListener('resize', resize);
+addEventListener('mousemove', e => {
+  target.x = width / 2 + (e.clientX - width / 2) * 0.35;
+  target.y = height / 2 + (e.clientY - height / 2) * 0.35;
+});
+
+resize();
+seed();
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(now - last, 50) / 16.67;
+  last = now;
+  center.x += (target.x - center.x) * 0.02 * dt;
+  center.y += (target.y - center.y) * 0.02 * dt;
+
+  ctx.fillStyle = settings.trails ? 'rgba(0, 0, 4, 0.35)' : '#000004';
+  ctx.fillRect(0, 0, width, height);
+
+  const focal = Math.max(width, height) * 0.5;
+  const velocity = 0.0035 * settings.speed * dt;
+  ctx.lineCap = 'round';
+
+  for (const s of stars) {
+    s.pz = s.z;
+    s.z -= velocity;
+    if (s.z <= 0.01) {
+      Object.assign(s, star(false));
+      s.pz = s.z;
+      continue;
+    }
+    const x = center.x + (s.x / s.z) * focal;
+    const y = center.y + (s.y / s.z) * focal;
+    const px = center.x + (s.x / s.pz) * focal;
+    const py = center.y + (s.y / s.pz) * focal;
+    if (x < -50 || x > width + 50 || y < -50 || y > height + 50) {
+      Object.assign(s, star(false));
+      s.pz = s.z;
+      continue;
+    }
+    const brightness = Math.min(1, (1 - s.z) * 2.2);
+    ctx.strokeStyle = s.hue > 0.85 ? `rgba(255, 214, 170, ${brightness})` : hexAlpha(settings.tint, brightness);
+    ctx.lineWidth = Math.max(0.6, (1 - s.z) * 3.2);
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+  }
+
+  const glow = ctx.createRadialGradient(center.x, center.y, 0, center.x, center.y, Math.min(width, height) * 0.45);
+  glow.addColorStop(0, hexAlpha(settings.tint, 0.08));
+  glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, width, height);
+
+  requestAnimationFrame(frame);
+}
+
+function hexAlpha(hex, alpha) {
+  const n = parseInt(hex.replace('#', ''), 16);
+  return `rgba(${n >> 16 & 255}, ${n >> 8 & 255}, ${n & 255}, ${alpha})`;
+}
+
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Glyph Rain",
+  "Desc": "Columns of glowing characters fall like digital rain.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "retro",
+    "code",
+    "canvas"
+  ],
+  "Version": 1,
+  "Category": "Retro"
+}

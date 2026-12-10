@@ -1,0 +1,21 @@
+{
+  "palette": {
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Neon",
+      "Lagoon",
+      "Ember",
+      "Pastel"
+    ],
+    "text": "Palette"
+  },
+  "speed": {
+    "type": "slider",
+    "value": 1,
+    "min": 0,
+    "max": 3,
+    "step": 0.1,
+    "text": "Speed"
+  }
+}

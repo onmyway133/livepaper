@@ -1,0 +1,22 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Snowfall",
+  "Desc": "Snow drifts down over layered mountains. Move the mouse to look around.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "nature",
+    "winter",
+    "mountains",
+    "canvas",
+    "interactive"
+  ],
+  "Version": 1,
+  "Category": "Nature"
+}

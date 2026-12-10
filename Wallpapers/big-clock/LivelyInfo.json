@@ -1,0 +1,20 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Big Clock",
+  "Desc": "A large, calm clock with a slow wandering light and a touch of film grain.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "minimal",
+    "clock",
+    "css"
+  ],
+  "Version": 1,
+  "Category": "Minimal"
+}

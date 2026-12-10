@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Synthwave</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #12021f; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Synthwave: an endless neon grid races toward a striped sun behind wireframe hills. MIT License.
+const settings = { speed: 1, grid: '#FF3CAC', sun: 0, stars: true };
+
+function livelyPropertyListener(name, value) {
+  switch (name) {
+    case 'speed': settings.speed = value; break;
+    case 'grid': settings.grid = value; break;
+    case 'sun': settings.sun = value; break;
+    case 'stars': settings.stars = value; break;
+  }
+}
+
+const suns = [['#FFE66D', '#FF6B6B', '#C2185B'], ['#9BF6FF', '#6A7CFF', '#7B2FF7'], ['#FFF3B0', '#FFAA5C', '#FF4F79']];
+
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let width = 0, height = 0, scale = 1;
+let stars = [];
+let hills = [];
+
+function resize() {
+  scale = Math.min(devicePixelRatio || 1, 2);
+  width = innerWidth;
+  height = innerHeight;
+  canvas.width = Math.floor(width * scale);
+  canvas.height = Math.floor(height * scale);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  stars = Array.from({ length: 180 }, () => ({ x: Math.random() * width, y: Math.random() * height * 0.55, r: Math.random() * 1.3, p: Math.random() * 6 }));
+  hills = [];
+  for (let x = 0; x <= width; x += width / 60) {
+    const edge = Math.abs(x - width / 2) / (width / 2);
+    hills.push([x, Math.pow(edge, 1.6) * (40 + Math.random() * height * 0.16)]);
+  }
+}
+addEventListener('resize', resize);
+resize();
+
+function hexRGB(hex) {
+  const n = parseInt(hex.replace('#', ''), 16);
+  return [n >> 16 & 255, n >> 8 & 255, n & 255];
+}
+
+let offset = 0, time = 0, last = performance.now();
+function frame(now) {
+  const dt = Math.min(now - last, 50) / 1000;
+  last = now;
+  time += dt;
+  offset = (offset + dt * 0.6 * settings.speed) % 1;
+  const horizon = height * 0.58;
+  const [r, g, b] = hexRGB(settings.grid);
+
+  const sky = ctx.createLinearGradient(0, 0, 0, horizon);
+  sky.addColorStop(0, '#0A0118');
+  sky.addColorStop(0.6, '#2B0A3D');
+  sky.addColorStop(1, '#5B1255');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, width, horizon);
+
+  if (settings.stars) {
+    for (const s of stars) {
+      ctx.fillStyle = `rgba(255, 255, 255, ${0.3 + 0.5 * Math.abs(Math.sin(time + s.p))})`;
+      ctx.fillRect(s.x, s.y, s.r * 1.5, s.r * 1.5);
+    }
+  }
+
+  // The sun, sliced by bands that scroll down.
+  const colors = suns[settings.sun] || suns[0];
+  const sunR = Math.min(width, height) * 0.22;
+  const sunX = width / 2, sunY = horizon - sunR * 0.35;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+  ctx.clip();
+  const sunFill = ctx.createLinearGradient(0, sunY - sunR, 0, sunY + sunR);
+  sunFill.addColorStop(0, colors[0]);
+  sunFill.addColorStop(0.55, colors[1]);
+  sunFill.addColorStop(1, colors[2]);
+  ctx.fillStyle = sunFill;
+  ctx.fillRect(sunX - sunR, sunY - sunR, sunR * 2, sunR * 2);
+  ctx.fillStyle = '#2B0A3D';
+  for (let i = 0; i < 9; i++) {
+    const t = ((i + (time * 0.15) % 1) / 9);
+    const y = sunY + t * sunR;
+    const h = 2 + t * sunR * 0.09;
+    ctx.fillRect(sunX - sunR, y, sunR * 2, h);
+  }
+  ctx.restore();
+  ctx.shadowBlur = 60;
+  ctx.shadowColor = colors[1];
+  ctx.strokeStyle = 'rgba(0,0,0,0)';
+  ctx.beginPath();
+  ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  // Wireframe hills on the horizon.
+  ctx.fillStyle = '#16031F';
+  ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.6)`;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(0, horizon);
+  hills.forEach(([x, h]) => ctx.lineTo(x, horizon - h));
+  ctx.lineTo(width, horizon);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // The ground and its grid.
+  const ground = ctx.createLinearGradient(0, horizon, 0, height);
+  ground.addColorStop(0, '#1A0326');
+  ground.addColorStop(1, '#070010');
+  ctx.fillStyle = ground;
+  ctx.fillRect(0, horizon, width, height - horizon);
+
+  ctx.save();
+  ctx.shadowBlur = 12;
+  ctx.shadowColor = settings.grid;
+  ctx.lineWidth = 1.5;
+  const rows = 18;
+  for (let i = 0; i < rows; i++) {
+    const t = (i + offset) / rows;
+    const y = horizon + Math.pow(t, 2.4) * (height - horizon) * 1.05;
+    ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${0.15 + t * 0.85})`;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
+    ctx.stroke();
+  }
+  const columns = 28;
+  for (let i = -columns; i <= columns; i++) {
+    const x = width / 2 + i * (width / columns) * 0.6;
+    ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.7)`;
+    ctx.beginPath();
+    ctx.moveTo(width / 2 + (x - width / 2) * 0.05, horizon);
+    ctx.lineTo(width / 2 + (x - width / 2) * 4, height);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  const haze = ctx.createLinearGradient(0, horizon - 30, 0, horizon + 60);
+  haze.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`);
+  haze.addColorStop(0.5, `rgba(${r}, ${g}, ${b}, 0.25)`);
+  haze.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+  ctx.fillStyle = haze;
+  ctx.fillRect(0, horizon - 30, width, 90);
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

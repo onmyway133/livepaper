@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Glyph Rain</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Glyph Rain: columns of glowing characters fall like digital rain. MIT License.
+const settings = { color: '#3CFF8F', size: 18, speed: 1, density: 0.9 };
+
+function livelyPropertyListener(name, value) {
+  switch (name) {
+    case 'color': settings.color = value; break;
+    case 'size': settings.size = value; resize(); break;
+    case 'speed': settings.speed = value; break;
+    case 'density': settings.density = value / 100; break;
+  }
+}
+
+const glyphs = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFZ+-*=<>:';
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let width = 0, height = 0, scale = 1;
+let columns = [];
+
+function resize() {
+  scale = Math.min(devicePixelRatio || 1, 2);
+  width = innerWidth;
+  height = innerHeight;
+  canvas.width = Math.floor(width * scale);
+  canvas.height = Math.floor(height * scale);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, width, height);
+  const count = Math.ceil(width / settings.size);
+  columns = Array.from({ length: count }, () => ({
+    y: Math.random() * -height / settings.size,
+    speed: 0.25 + Math.random() * 0.6,
+    active: Math.random() < settings.density
+  }));
+}
+addEventListener('resize', resize);
+resize();
+
+function rgb(hex) {
+  const n = parseInt(hex.replace('#', ''), 16);
+  return [n >> 16 & 255, n >> 8 & 255, n & 255];
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(now - last, 50) / 16.67 * settings.speed;
+  last = now;
+  const size = settings.size;
+  const [r, g, b] = rgb(settings.color);
+
+  ctx.fillStyle = `rgba(0, 0, 0, ${0.06 * dt + 0.02})`;
+  ctx.fillRect(0, 0, width, height);
+  ctx.font = `${size}px "Hiragino Sans", "Menlo", monospace`;
+  ctx.textBaseline = 'top';
+
+  columns.forEach((column, i) => {
+    if (!column.active) {
+      if (Math.random() < 0.002 * dt * settings.density) column.active = true;
+      return;
+    }
+    const before = Math.floor(column.y);
+    column.y += column.speed * dt * 0.5;
+    const row = Math.floor(column.y);
+    if (row !== before && row >= 0) {
+      const x = i * size;
+      const y = row * size;
+      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.9)`;
+      ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], x, y - size);
+      ctx.fillStyle = 'rgba(235, 255, 240, 0.95)';
+      ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], x, y);
+    }
+    if (row * size > height + size * 4) {
+      column.y = Math.random() * -20;
+      column.speed = 0.25 + Math.random() * 0.6;
+      column.active = Math.random() < settings.density;
+    }
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

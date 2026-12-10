@@ -1,0 +1,21 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Warp Drive",
+  "Desc": "Stars stream past at light speed. Move the mouse to steer.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "space",
+    "stars",
+    "canvas",
+    "interactive"
+  ],
+  "Version": 1,
+  "Category": "Space"
+}

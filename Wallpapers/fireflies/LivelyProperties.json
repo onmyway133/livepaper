@@ -1,0 +1,33 @@
+{
+  "sky": {
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Dusk",
+      "Forest",
+      "Plum"
+    ],
+    "text": "Sky"
+  },
+  "glow": {
+    "type": "color",
+    "value": "#FFD86B",
+    "text": "Glow"
+  },
+  "count": {
+    "type": "slider",
+    "value": 90,
+    "min": 20,
+    "max": 250,
+    "step": 5,
+    "text": "Fireflies"
+  },
+  "speed": {
+    "type": "slider",
+    "value": 1,
+    "min": 0,
+    "max": 3,
+    "step": 0.1,
+    "text": "Speed"
+  }
+}

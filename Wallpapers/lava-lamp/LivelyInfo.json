@@ -1,0 +1,22 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Lava Lamp",
+  "Desc": "Warm wax rises, merges and splits apart. The pointer adds a blob of its own.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "abstract",
+    "retro",
+    "metaballs",
+    "webgl",
+    "interactive"
+  ],
+  "Version": 1,
+  "Category": "Abstract"
+}

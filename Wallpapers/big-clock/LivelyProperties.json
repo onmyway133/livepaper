@@ -1,0 +1,27 @@
+{
+  "twentyFour": {
+    "type": "checkbox",
+    "value": false,
+    "text": "24-hour time"
+  },
+  "seconds": {
+    "type": "checkbox",
+    "value": false,
+    "text": "Show seconds"
+  },
+  "date": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show date"
+  },
+  "accent": {
+    "type": "color",
+    "value": "#F5F1E8",
+    "text": "Text color"
+  },
+  "background": {
+    "type": "color",
+    "value": "#0E0F12",
+    "text": "Background"
+  }
+}

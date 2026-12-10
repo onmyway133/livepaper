@@ -1,0 +1,21 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Topography",
+  "Desc": "Contour lines of a landscape that slowly reshapes itself, like a living survey map.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "minimal",
+    "map",
+    "lines",
+    "webgl"
+  ],
+  "Version": 1,
+  "Category": "Minimal"
+}

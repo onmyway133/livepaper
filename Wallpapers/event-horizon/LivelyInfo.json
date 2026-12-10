@@ -1,0 +1,21 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Event Horizon",
+  "Desc": "A black hole bends the light of its own glowing disk over its shadow, while the stars behind it smear around the edge.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "space",
+    "black hole",
+    "webgl",
+    "interactive"
+  ],
+  "Version": 1,
+  "Category": "Space"
+}

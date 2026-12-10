@@ -1,0 +1,21 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Night Rain",
+  "Desc": "Rain streaks past the blurred lights of a city at night, with the odd flash of lightning.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "nature",
+    "rain",
+    "city",
+    "canvas"
+  ],
+  "Version": 1,
+  "Category": "Nature"
+}

@@ -1,0 +1,16 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Nebula Drift",
+  "Desc": "Slow clouds of gas fold into each other while distant stars twinkle. The view leans gently toward your mouse.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": ["space", "nebula", "webgl", "interactive"],
+  "Version": 1,
+  "Category": "Space"
+}

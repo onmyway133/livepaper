@@ -1,0 +1,20 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Soft Blobs",
+  "Desc": "Blurred shapes drift, morph and blend into each other. Made with CSS only.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "minimal",
+    "gradient",
+    "css"
+  ],
+  "Version": 1,
+  "Category": "Minimal"
+}

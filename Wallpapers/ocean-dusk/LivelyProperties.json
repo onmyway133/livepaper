@@ -1,0 +1,28 @@
+{
+  "sunset": {
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Dusk",
+      "Morning",
+      "Red sunset"
+    ],
+    "text": "Sky"
+  },
+  "waves": {
+    "type": "slider",
+    "value": 7,
+    "min": 3,
+    "max": 12,
+    "step": 1,
+    "text": "Wave layers"
+  },
+  "speed": {
+    "type": "slider",
+    "value": 1,
+    "min": 0,
+    "max": 3,
+    "step": 0.1,
+    "text": "Speed"
+  }
+}

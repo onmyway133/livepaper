@@ -1,0 +1,30 @@
+{
+  "grid": {
+    "type": "color",
+    "value": "#FF3CAC",
+    "text": "Grid"
+  },
+  "sun": {
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Sunset",
+      "Ultraviolet",
+      "Peach"
+    ],
+    "text": "Sun"
+  },
+  "stars": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Stars"
+  },
+  "speed": {
+    "type": "slider",
+    "value": 1,
+    "min": 0,
+    "max": 4,
+    "step": 0.1,
+    "text": "Speed"
+  }
+}

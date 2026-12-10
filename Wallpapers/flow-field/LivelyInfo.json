@@ -1,0 +1,22 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Flow Field",
+  "Desc": "Thousands of particles ride invisible currents and leave silky trails. The pointer stirs a whirlpool.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "abstract",
+    "particles",
+    "generative",
+    "canvas",
+    "interactive"
+  ],
+  "Version": 1,
+  "Category": "Abstract"
+}

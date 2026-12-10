@@ -1,0 +1,9 @@
+{
+  "labelLook": { "type": "label", "value": "Look" },
+  "colorA": { "type": "color", "value": "#5C299E", "text": "Cloud color" },
+  "colorB": { "type": "color", "value": "#F26B8C", "text": "Glow color" },
+  "stars": { "type": "slider", "value": 100, "min": 0, "max": 200, "step": 1, "text": "Stars" },
+  "labelMotion": { "type": "label", "value": "Motion" },
+  "speed": { "type": "slider", "value": 1, "min": 0, "max": 4, "step": 0.1, "text": "Speed" },
+  "quality": { "type": "slider", "value": 75, "min": 30, "max": 100, "step": 5, "text": "Render quality", "help": "Lower uses less GPU on large displays." }
+}

@@ -1,0 +1,21 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Aurora",
+  "Desc": "Northern lights ripple above a dark ridge and shimmer in the lake below.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "nature",
+    "aurora",
+    "night",
+    "webgl"
+  ],
+  "Version": 1,
+  "Category": "Nature"
+}

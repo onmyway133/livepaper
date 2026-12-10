@@ -1,0 +1,22 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Game of Life",
+  "Desc": "Conway's cellular automaton, with cells that glow as they're born and fade as they die. Move the pointer to plant new life.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "abstract",
+    "generative",
+    "cellular",
+    "canvas",
+    "interactive"
+  ],
+  "Version": 1,
+  "Category": "Abstract"
+}

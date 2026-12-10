@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Game of Life</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #08090d; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Game of Life: Conway's cellular automaton with cells that glow and fade as they age.
+// Moving the mouse plants new life; it reseeds itself when things settle. MIT License.
+const settings = { cell: 14, rate: 10, color: '#7EE7C7', fade: true };
+
+function livelyPropertyListener(name, value) {
+  switch (name) {
+    case 'cell': settings.cell = value; resize(); break;
+    case 'rate': settings.rate = value; break;
+    case 'color': settings.color = value; break;
+    case 'fade': settings.fade = value; break;
+  }
+}
+
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let width = 0, height = 0, scale = 1, cols = 0, rows = 0;
+let grid, next, age, glow;
+let quietSteps = 0;
+
+function resize() {
+  scale = Math.min(devicePixelRatio || 1, 2);
+  width = innerWidth;
+  height = innerHeight;
+  canvas.width = Math.floor(width * scale);
+  canvas.height = Math.floor(height * scale);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  cols = Math.ceil(width / settings.cell);
+  rows = Math.ceil(height / settings.cell);
+  grid = new Uint8Array(cols * rows);
+  next = new Uint8Array(cols * rows);
+  age = new Uint16Array(cols * rows);
+  glow = new Float32Array(cols * rows);
+  randomize(0.22);
+}
+
+function randomize(chance) {
+  for (let i = 0; i < grid.length; i++) {
+    if (Math.random() < chance) { grid[i] = 1; age[i] = 0; }
+  }
+}
+
+function step() {
+  let changes = 0;
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      let n = 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        const yy = (y + dy + rows) % rows;
+        for (let dx = -1; dx <= 1; dx++) {
+          if (dx === 0 && dy === 0) continue;
+          n += grid[yy * cols + (x + dx + cols) % cols];
+        }
+      }
+      const i = y * cols + x;
+      const alive = grid[i] ? (n === 2 || n === 3) : n === 3;
+      next[i] = alive ? 1 : 0;
+      if (next[i] !== grid[i]) changes++;
+      age[i] = alive ? Math.min(age[i] + 1, 600) : 0;
+    }
+  }
+  [grid, next] = [next, grid];
+  quietSteps = changes < grid.length * 0.002 ? quietSteps + 1 : 0;
+  if (quietSteps > 40) {
+    randomize(0.12);
+    quietSteps = 0;
+  }
+}
+
+addEventListener('resize', resize);
+addEventListener('mousemove', e => {
+  const cx = Math.floor(e.clientX / settings.cell), cy = Math.floor(e.clientY / settings.cell);
+  for (let i = 0; i < 6; i++) {
+    const x = (cx + Math.floor(Math.random() * 5) - 2 + cols) % cols;
+    const y = (cy + Math.floor(Math.random() * 5) - 2 + rows) % rows;
+    grid[y * cols + x] = 1;
+  }
+});
+resize();
+
+function rgb(hex) {
+  const n = parseInt(hex.replace('#', ''), 16);
+  return [n >> 16 & 255, n >> 8 & 255, n & 255];
+}
+
+let accumulator = 0, last = performance.now();
+function frame(now) {
+  accumulator += Math.min(now - last, 100);
+  last = now;
+  const interval = 1000 / settings.rate;
+  while (accumulator >= interval) {
+    step();
+    accumulator -= interval;
+  }
+
+  ctx.fillStyle = '#08090d';
+  ctx.fillRect(0, 0, width, height);
+  const [r, g, b] = rgb(settings.color);
+  const size = settings.cell;
+  const gap = Math.max(1, size * 0.14);
+  for (let i = 0; i < grid.length; i++) {
+    glow[i] = grid[i] ? 1 : (settings.fade ? glow[i] * 0.9 : 0);
+    if (glow[i] < 0.03) continue;
+    const x = (i % cols) * size, y = Math.floor(i / cols) * size;
+    const young = grid[i] ? Math.max(0, 1 - age[i] / 30) : 0;
+    const cr = Math.round(r + (255 - r) * young * 0.6);
+    const cg = Math.round(g + (255 - g) * young * 0.6);
+    const cb = Math.round(b + (255 - b) * young * 0.6);
+    ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${grid[i] ? 0.9 : glow[i] * 0.35})`;
+    ctx.fillRect(x + gap / 2, y + gap / 2, size - gap, size - gap);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

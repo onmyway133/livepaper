@@ -1,0 +1,22 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Constellation",
+  "Desc": "Drifting points link into constellations when they pass close. The pointer gathers them.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "abstract",
+    "network",
+    "particles",
+    "canvas",
+    "interactive"
+  ],
+  "Version": 1,
+  "Category": "Abstract"
+}

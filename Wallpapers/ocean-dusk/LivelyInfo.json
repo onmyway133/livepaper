@@ -1,0 +1,21 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Ocean Dusk",
+  "Desc": "Layers of sea roll toward you under a low sun, with light glinting on every wave.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "nature",
+    "ocean",
+    "sunset",
+    "canvas"
+  ],
+  "Version": 1,
+  "Category": "Nature"
+}

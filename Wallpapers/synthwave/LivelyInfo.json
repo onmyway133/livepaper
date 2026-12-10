@@ -1,0 +1,21 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Synthwave",
+  "Desc": "A neon grid races toward a striped sun behind wireframe hills.",
+  "Author": "Livepaper",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "retro",
+    "neon",
+    "80s",
+    "canvas"
+  ],
+  "Version": 1,
+  "Category": "Retro"
+}

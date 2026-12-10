@@ -1,0 +1,28 @@
+{
+  "color": {
+    "type": "color",
+    "value": "#7EE7C7",
+    "text": "Color"
+  },
+  "cell": {
+    "type": "slider",
+    "value": 14,
+    "min": 6,
+    "max": 32,
+    "step": 1,
+    "text": "Cell size"
+  },
+  "rate": {
+    "type": "slider",
+    "value": 10,
+    "min": 2,
+    "max": 30,
+    "step": 1,
+    "text": "Generations per second"
+  },
+  "fade": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Fade dying cells"
+  }
+}

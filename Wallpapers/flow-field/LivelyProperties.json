@@ -1,0 +1,37 @@
+{
+  "palette": {
+    "type": "dropdown",
+    "value": 0,
+    "items": [
+      "Ember",
+      "Lagoon",
+      "Silver",
+      "Candy"
+    ],
+    "text": "Palette"
+  },
+  "count": {
+    "type": "slider",
+    "value": 2600,
+    "min": 500,
+    "max": 6000,
+    "step": 100,
+    "text": "Particles"
+  },
+  "trail": {
+    "type": "slider",
+    "value": 50,
+    "min": 0,
+    "max": 90,
+    "step": 1,
+    "text": "Trail length"
+  },
+  "speed": {
+    "type": "slider",
+    "value": 1,
+    "min": 0,
+    "max": 3,
+    "step": 0.1,
+    "text": "Speed"
+  }
+}
