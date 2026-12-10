@@ -1,0 +1,96 @@
+{
+  "default-configuration": "Release",
+  "configurations": [
+    "Debug",
+    "Release",
+  ],
+  "localizations": {
+    "development": "en",
+    "supported": [
+      "Base",
+    ],
+  },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/SFSafeSymbols/SFSafeSymbols",
+      "version": {
+        "up-to-next-major-version": "7.0.0",
+      },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/sindresorhus/LaunchAtLogin-modern",
+      "version": {
+        "up-to-next-major-version": "1.1.0",
+      },
+    },
+  ],
+  "files": [
+    {
+      "kind": "group",
+      "name": "Products",
+      "children": [
+        { "path": "<PRODUCTS>/Livepaper.app", "id": "D2760BA130CB4B1B00D4D235", "type": "wrapper.application", "index": false },
+      ],
+    },
+    { "kind": "folder", "path": "Livepaper", "target-membership": [ "Livepaper" ] },
+  ],
+  "targets": [
+    {
+      "name": "Livepaper",
+      "id": "D2760BA030CB4B1B00D4D235",
+      "product": "Products/Livepaper.app",
+      "product-type": "application",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+        {
+          "kind": "script",
+          "name": "Copy Wallpapers",
+          "shell": "/bin/sh",
+          "script": "\"${SRCROOT}/scripts/copy-wallpapers.sh\"",
+        },
+      ],
+      "package-product-members": [
+        {
+          "package": "LaunchAtLogin-modern",
+          "product-name": "LaunchAtLogin",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "SFSafeSymbols",
+          "product-name": "SFSafeSymbols",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+      "build-settings": {
+        "CODE_SIGN_STYLE": "Automatic",
+        "COMBINE_HIDPI_IMAGES": "YES",
+        "ENABLE_HARDENED_RUNTIME": "YES",
+        "ENABLE_USER_SCRIPT_SANDBOXING": "NO",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
+        "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.entertainment",
+        "INFOPLIST_KEY_NSHumanReadableCopyright": "Free and open source under the AGPL 3.0",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/../Frameworks",
+        ],
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.onmyway133.Livepaper",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
+      },
+    },
+  ],
+  "build-settings": {
+    "ALWAYS_SEARCH_USER_PATHS": "NO",
+    "CURRENT_PROJECT_VERSION": "1",
+    "DEVELOPMENT_TEAM": "T78DK947F2",
+    "MACOSX_DEPLOYMENT_TARGET": "26.0",
+    "MARKETING_VERSION": "1.0.0",
+    "SDKROOT": "macosx",
+    "SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug]": "DEBUG",
+    "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+    "SWIFT_VERSION": "6.0",
+  },
+}
