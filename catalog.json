@@ -1,0 +1,482 @@
+{
+  "version": 1,
+  "wallpapers": [
+    {
+      "id": "aurora",
+      "title": "Aurora",
+      "description": "Northern lights ripple above a dark ridge and shimmer in the lake below.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Nature",
+      "tags": [
+        "nature",
+        "aurora",
+        "night",
+        "webgl"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "big-clock",
+      "title": "Big Clock",
+      "description": "A large, calm clock with a slow wandering light and a touch of film grain.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Minimal",
+      "tags": [
+        "minimal",
+        "clock",
+        "css"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "constellation",
+      "title": "Constellation",
+      "description": "Drifting points link into constellations when they pass close. The pointer gathers them.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Abstract",
+      "tags": [
+        "abstract",
+        "network",
+        "particles",
+        "canvas",
+        "interactive"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "event-horizon",
+      "title": "Event Horizon",
+      "description": "A black hole bends the light of its own glowing disk over its shadow, while the stars behind it smear around the edge.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Space",
+      "tags": [
+        "space",
+        "black hole",
+        "webgl",
+        "interactive"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "fireflies",
+      "title": "Fireflies",
+      "description": "Fireflies blink over a meadow at dusk and scatter when the pointer comes close.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Nature",
+      "tags": [
+        "nature",
+        "night",
+        "canvas",
+        "interactive"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "flow-field",
+      "title": "Flow Field",
+      "description": "Thousands of particles ride invisible currents and leave silky trails. The pointer stirs a whirlpool.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Abstract",
+      "tags": [
+        "abstract",
+        "particles",
+        "generative",
+        "canvas",
+        "interactive"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "game-of-life",
+      "title": "Game of Life",
+      "description": "Conway's cellular automaton, with cells that glow as they're born and fade as they die. Move the pointer to plant new life.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Abstract",
+      "tags": [
+        "abstract",
+        "generative",
+        "cellular",
+        "canvas",
+        "interactive"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "glyph-rain",
+      "title": "Glyph Rain",
+      "description": "Columns of glowing characters fall like digital rain.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Retro",
+      "tags": [
+        "retro",
+        "code",
+        "canvas"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "lava-lamp",
+      "title": "Lava Lamp",
+      "description": "Warm wax rises, merges and splits apart. The pointer adds a blob of its own.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Abstract",
+      "tags": [
+        "abstract",
+        "retro",
+        "metaballs",
+        "webgl",
+        "interactive"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "nebula-drift",
+      "title": "Nebula Drift",
+      "description": "Slow clouds of gas fold into each other while distant stars twinkle. The view leans gently toward your mouse.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Space",
+      "tags": [
+        "space",
+        "nebula",
+        "webgl",
+        "interactive"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "night-rain",
+      "title": "Night Rain",
+      "description": "Rain streaks past the blurred lights of a city at night, with the odd flash of lightning.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Nature",
+      "tags": [
+        "nature",
+        "rain",
+        "city",
+        "canvas"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "ocean-dusk",
+      "title": "Ocean Dusk",
+      "description": "Layers of sea roll toward you under a low sun, with light glinting on every wave.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Nature",
+      "tags": [
+        "nature",
+        "ocean",
+        "sunset",
+        "canvas"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "plasma",
+      "title": "Plasma",
+      "description": "The demoscene classic: waves of color rolling into each other, with an optional pixel look.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Retro",
+      "tags": [
+        "retro",
+        "demoscene",
+        "webgl",
+        "interactive"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "silk",
+      "title": "Silk",
+      "description": "Folds of fabric drift and catch the light, lit from where your pointer is.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Abstract",
+      "tags": [
+        "abstract",
+        "fabric",
+        "webgl",
+        "interactive"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "snowfall",
+      "title": "Snowfall",
+      "description": "Snow drifts down over layered mountains. Move the mouse to look around.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Nature",
+      "tags": [
+        "nature",
+        "winter",
+        "mountains",
+        "canvas",
+        "interactive"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "soft-blobs",
+      "title": "Soft Blobs",
+      "description": "Blurred shapes drift, morph and blend into each other. Made with CSS only.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Minimal",
+      "tags": [
+        "minimal",
+        "gradient",
+        "css"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "synthwave",
+      "title": "Synthwave",
+      "description": "A neon grid races toward a striped sun behind wireframe hills.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Retro",
+      "tags": [
+        "retro",
+        "neon",
+        "80s",
+        "canvas"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "topography",
+      "title": "Topography",
+      "description": "Contour lines of a landscape that slowly reshapes itself, like a living survey map.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Minimal",
+      "tags": [
+        "minimal",
+        "map",
+        "lines",
+        "webgl"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "warp-drive",
+      "title": "Warp Drive",
+      "description": "Stars stream past at light speed. Move the mouse to steer.",
+      "author": "Livepaper",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Space",
+      "tags": [
+        "space",
+        "stars",
+        "canvas",
+        "interactive"
+      ],
+      "type": 1,
+      "fileName": "index.html",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "LivelyProperties.json",
+        "index.html",
+        "thumbnail.jpg"
+      ]
+    }
+  ]
+}
