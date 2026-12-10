@@ -61,6 +61,14 @@ final class WebWallpaperView: NSView, WallpaperRenderer, WKNavigationDelegate {
         webView.underPageBackgroundColor = .black
         webView.allowsMagnification = false
         webView.allowsBackForwardNavigationGestures = false
+        // WebKit stops animation frames in windows it thinks are hidden. A window below the
+        // desktop icons, or one rendering a thumbnail off screen, looks hidden to it, so turn
+        // that off: DesktopEngine pauses the page itself when nobody can see it.
+        let setter = NSSelectorFromString("_setWindowOcclusionDetectionEnabled:")
+        if webView.responds(to: setter), let method = webView.method(for: setter) {
+            typealias SetBool = @convention(c) (AnyObject, Selector, Bool) -> Void
+            unsafeBitCast(method, to: SetBool.self)(webView, setter, false)
+        }
         #if DEBUG
         webView.isInspectable = true
         #endif

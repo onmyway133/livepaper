@@ -44,12 +44,21 @@ enum ThumbnailService {
         return await renderer.snapshot()
     }
 
+    /// Draws the image at exactly `size` pixels, whatever the screen's scale.
     static func scaled(_ image: NSImage, to size: CGSize) -> NSImage {
-        let output = NSImage(size: size)
-        output.lockFocus()
+        guard let rep = NSBitmapImageRep(
+            bitmapDataPlanes: nil, pixelsWide: Int(size.width), pixelsHigh: Int(size.height),
+            bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+            colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0
+        ) else { return image }
+        rep.size = size
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
         NSGraphicsContext.current?.imageInterpolation = .high
         image.draw(in: CGRect(origin: .zero, size: size), from: .zero, operation: .copy, fraction: 1)
-        output.unlockFocus()
+        NSGraphicsContext.restoreGraphicsState()
+        let output = NSImage(size: size)
+        output.addRepresentation(rep)
         return output
     }
 
