@@ -8,7 +8,7 @@ struct ThumbnailImage: View {
     var body: some View {
         ZStack {
             Rectangle().fill(Color(white: 0.12))
-            if let image {
+            if let image = image ?? ThumbnailCache.shared.image(for: wallpaper.id) {
                 Image(nsImage: image)
                     .resizable()
                     .scaledToFill()
@@ -52,4 +52,13 @@ final class ThumbnailCache {
 
     func image(for id: String) -> NSImage? { cache.object(forKey: id as NSString) }
     func set(_ image: NSImage, for id: String) { cache.setObject(image, forKey: id as NSString) }
+
+    /// Decodes the thumbnails of local wallpapers that already have one, so the first frame shows them.
+    func preload(_ wallpapers: [Wallpaper]) {
+        for wallpaper in wallpapers where image(for: wallpaper.id) == nil {
+            if let url = ThumbnailService.cachedURL(for: wallpaper), url.isFileURL, let loaded = NSImage(contentsOf: url) {
+                set(loaded, for: wallpaper.id)
+            }
+        }
+    }
 }
