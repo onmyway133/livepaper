@@ -19,6 +19,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             Task { await library.refreshCatalog() }
         }
         startDemoIfRequested()
+        focusIfRequested()
+    }
+
+    /// `LIVEPAPER_FOCUS=<id>` opens the gallery with that wallpaper in the preview, for screenshots.
+    private func focusIfRequested() {
+        guard let id = ProcessInfo.processInfo.environment["LIVEPAPER_FOCUS"] else { return }
+        Task {
+            // Wait for the gallery to pick its first wallpaper, then replace it.
+            try? await Task.sleep(for: .seconds(1))
+            if let wallpaper = WallpaperLibrary.shared.wallpapers.first(where: { $0.id == id }) {
+                AppState.shared.focus(wallpaper, immediately: true)
+            }
+        }
     }
 
     /// `LIVEPAPER_DEMO=<seconds>` steps the gallery's preview through the wallpapers on its own,
