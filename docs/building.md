@@ -10,7 +10,7 @@ cd livepaper
 open Livepaper.xcodeproj
 ```
 
-Pick the **Livepaper** scheme and press Run. Xcode fetches the two packages it uses, [SFSafeSymbols](https://github.com/SFSafeSymbols/SFSafeSymbols) and [LaunchAtLogin-Modern](https://github.com/sindresorhus/LaunchAtLogin-Modern). To sign it as yourself, set your team under **Signing & Capabilities**.
+Pick the **Livepaper** scheme and press Run. Xcode fetches the packages it uses: [SFSafeSymbols](https://github.com/SFSafeSymbols/SFSafeSymbols), [LaunchAtLogin-Modern](https://github.com/sindresorhus/LaunchAtLogin-Modern), and [Sparkle](https://github.com/sparkle-project/Sparkle) for updates. To sign it as yourself, set your team under **Signing & Capabilities**.
 
 From the terminal:
 
@@ -33,6 +33,8 @@ The project uses folders, not groups: add a Swift file on disk and Xcode picks i
 **Pausing.** Every couple of seconds Livepaper checks whether a window covers each display, whether the Mac is on battery or in Low Power Mode, and whether it's locked or asleep. A paused page has its animation frames held back, its CSS animations frozen, and its media paused, so it uses almost nothing.
 
 **The lock screen.** A few seconds after a wallpaper starts, Livepaper saves a still frame and sets it as the desktop picture, which macOS shows on the lock screen. It remembers your original picture and puts it back when you stop.
+
+**Updates.** Sparkle checks `appcast.xml` in this repository. Each release is signed, and the app checks the signature against the public key in `Config/Info.plist` before installing.
 
 **The online gallery.** The **Online** tab reads `catalog.json` from this repository on GitHub, and downloads files straight from it. A GitHub Action checks each pull request and rebuilds `catalog.json` after a merge, so there's no server to run.
 
