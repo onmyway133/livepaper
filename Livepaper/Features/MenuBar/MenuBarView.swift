@@ -24,7 +24,7 @@ struct MenuBarView: View {
         }
         .keyboardShortcut("s")
         if engine.isRunning {
-            Button("Stop Live Wallpaper") {
+            Button("Stop and Restore Desktop Picture") {
                 engine.stop()
             }
         }
@@ -84,9 +84,11 @@ struct LivepaperCommands: Commands {
                 AppState.shared.shuffle()
             }
             .keyboardShortcut("s", modifiers: [.command, .shift])
-            Button("Stop Live Wallpaper") {
+            Button("Stop and Restore Desktop Picture") {
                 DesktopEngine.shared.stop()
             }
+            .keyboardShortcut(".", modifiers: [.command, .shift])
+            .disabled(!DesktopEngine.shared.isRunning)
             Divider()
             Button("Refresh Online Gallery") {
                 Task { await WallpaperLibrary.shared.refreshCatalog() }

@@ -115,14 +115,23 @@ struct HeroInfo: View {
         GlassEffectContainer(spacing: 10) {
             HStack(spacing: 10) {
                 if isActive {
+                    // A status, not a toggle: stopping has its own button next to it.
+                    Label("On Your Desktop", systemSymbol: .checkmarkCircleFill)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 20)
+                        .frame(minWidth: 210, minHeight: 44)
+                        .background(Color.accentColor, in: .capsule)
+                        .glassEffect(.regular, in: .capsule)
+                        .accessibilityElement(children: .combine)
+
                     Button {
-                        engine.stop()
+                        engine.stop(wallpaperID: wallpaper.id)
                     } label: {
-                        Label("On Your Desktop", systemSymbol: .checkmark)
-                            .frame(minWidth: 170)
+                        Label("Stop", systemSymbol: .stopFill)
                     }
-                    .buttonStyle(.glassProminent)
-                    .help("Click to take live wallpapers off the desktop")
+                    .buttonStyle(.glass)
+                    .help("Take this wallpaper off your desktop and bring back your desktop picture")
                 } else {
                     Button {
                         AppState.shared.apply(wallpaper)

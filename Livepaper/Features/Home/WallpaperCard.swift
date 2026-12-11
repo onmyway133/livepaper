@@ -102,7 +102,7 @@ struct WallpaperCard: View {
     private var badges: some View {
         HStack(spacing: 6) {
             if isActive {
-                Badge(symbol: .checkmarkCircleFill, text: "On Desktop")
+                Badge(symbol: .checkmarkCircleFill, text: "On Desktop", isProminent: true)
             }
             if !wallpaper.isLocal {
                 Badge(symbol: .icloudAndArrowDown, text: nil)
@@ -143,6 +143,7 @@ struct WallpaperCard: View {
     private struct Badge: View {
         let symbol: SFSymbol
         let text: String?
+        var isProminent = false
 
         var body: some View {
             HStack(spacing: 4) {
@@ -154,6 +155,8 @@ struct WallpaperCard: View {
             .font(.caption.weight(.semibold))
             .padding(.horizontal, text == nil ? 6 : 9)
             .padding(.vertical, 5)
+            .foregroundStyle(isProminent ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
+            .background(isProminent ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(.clear), in: .capsule)
             .glassEffect(.regular, in: .capsule)
         }
     }
@@ -164,7 +167,11 @@ struct WallpaperMenuItems: View {
     let wallpaper: Wallpaper
 
     var body: some View {
-        Button("Set as Wallpaper") { AppState.shared.apply(wallpaper) }
+        if DesktopEngine.shared.activeIDs.contains(wallpaper.id) {
+            Button("Stop This Wallpaper") { DesktopEngine.shared.stop(wallpaperID: wallpaper.id) }
+        } else {
+            Button("Set as Wallpaper") { AppState.shared.apply(wallpaper) }
+        }
         if NSScreen.screens.count > 1 {
             Menu("Set on Display") {
                 ForEach(NSScreen.screens, id: \.stableID) { screen in
