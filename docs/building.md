@@ -67,7 +67,7 @@ Livepaper has a few modes for development, set with environment variables:
 |---|---|
 | `LIVEPAPER_RENDER_THUMBNAILS=<folder>` | Renders a `thumbnail.jpg` for each wallpaper in the folder that has none, then quits. Add `LIVEPAPER_FORCE=1` to redo them all, or `LIVEPAPER_ONLY=<id>` for one. |
 | `LIVEPAPER_SNAPSHOT_DIR=<folder>` | Saves PNGs of the gallery, Customize, and Settings, then quits. `LIVEPAPER_FOCUS=<id>` picks the wallpaper in the hero (also on a normal launch, for window screenshots), and `LIVEPAPER_SNAPSHOT_PLAYING=<id>` shows it as playing without touching the desktop. |
-| `LIVEPAPER_DEMO=<seconds>` | Runs normally, but the gallery steps through the wallpapers by itself. Handy for recording. |
+| `LIVEPAPER_DEMO=<seconds>` | Runs normally, but the gallery steps through the wallpapers by itself. Handy for recording. `LIVEPAPER_DEMO_ONLY=<prefix>` limits it to ids with that prefix, such as `lofi-`. |
 
 ## Code style
 

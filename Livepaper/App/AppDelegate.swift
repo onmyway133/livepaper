@@ -35,14 +35,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// `LIVEPAPER_DEMO=<seconds>` steps the gallery's preview through the wallpapers on its own,
-    /// for recording the README video without touching the mouse.
+    /// for recording the README video without touching the mouse. `LIVEPAPER_DEMO_ONLY=<prefix>`
+    /// limits it to wallpapers whose id starts with the prefix (for example `lofi-`).
     private func startDemoIfRequested() {
         guard let value = ProcessInfo.processInfo.environment["LIVEPAPER_DEMO"] else { return }
+        let prefix = ProcessInfo.processInfo.environment["LIVEPAPER_DEMO_ONLY"] ?? ""
         let interval = max(Double(value) ?? 5, 1)
         Task {
             var index = 0
             while true {
-                let wallpapers = WallpaperLibrary.shared.wallpapers.filter(\.isLocal)
+                let wallpapers = WallpaperLibrary.shared.wallpapers.filter { $0.isLocal && $0.id.hasPrefix(prefix) }
                 if !wallpapers.isEmpty {
                     AppState.shared.focus(wallpapers[index % wallpapers.count], immediately: true)
                     index += 1
