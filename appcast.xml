@@ -6,6 +6,22 @@
         <description>Updates for Livepaper</description>
         <language>en</language>
         <item>
+            <title>1.0.1</title>
+            <description><![CDATA[
+<ul>
+  <li>Seven cozy lofi video wallpapers: a crackling fireplace, a rainy study, a night train, a snowy cabin and more</li>
+  <li>Click any wallpaper to put it on your desktop, and online ones download first</li>
+  <li>A download button on online wallpapers saves them to your Mac for later</li>
+  <li>Clicking a wallpaper keeps your place in the gallery</li>
+</ul>
+]]></description>
+            <pubDate>Fri, 11 Dec 2026 15:04:34 +0100</pubDate>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/onmyway133/livepaper/releases/download/1.0.1/Livepaper.zip" length="32582140" type="application/octet-stream" sparkle:edSignature="A41xqbRYBM5ym5KtB/kStIRE2hmRuy2jlpCJ9cMMAk00JfMMOnfAjWWX4eJFwKDYDGfn9Nbu9AN3Pqg3vs0ACw=="/>
+        </item>
+        <item>
             <title>1.0.0</title>
             <description><![CDATA[
 <ul>
