@@ -1,67 +1,52 @@
 # Livepaper
 
-Animated wallpapers for your Mac. Livepaper plays web pages, shaders, and videos on your desktop, under your icons, and pauses them when you can't see them.
+**Living wallpapers for your Mac.** Black holes, northern lights, rain on a city at night, a neon grid racing toward the sun. They play quietly behind your icons and stop when you can't see them.
 
-It's free and open source. The gallery lives in this repository: anyone can add a wallpaper with a pull request.
+Free and open source.
 
-## Features
+![Browsing the Livepaper gallery](docs/images/demo.gif)
 
-- **A gallery you browse like a TV home screen.** A large live preview at the top, rows of wallpapers by category below. Point at one to preview it; press Return or double-click to set it.
-- **19 wallpapers included.** Space, nature, abstract, retro, and minimal scenes made with WebGL shaders, canvas, and CSS. All MIT licensed.
-- **Community gallery.** The Online tab lists every wallpaper in this repo. Downloads come straight from GitHub; there's no server.
-- **Bring your own.** Drop in a folder, a zip, an HTML page, a video, a GIF, or a picture, or add any web address.
-- **Customize.** Wallpapers can expose settings like colors, speed, and density. Changes show up live.
-- **Follows the mouse.** Interactive wallpapers react to the pointer while clicks still reach your desktop.
-- **One wallpaper per display**, or the same one on all of them.
-- **Saves energy.** Pauses when an app fills the screen, on battery, in Low Power Mode, and while the Mac is locked or asleep.
-- **Lock screen.** macOS doesn't let apps animate the lock screen, so Livepaper saves a still frame of your wallpaper as the desktop picture, which macOS shows there. Stopping Livepaper puts your old picture back.
-- **Menu bar** controls to pause, shuffle, and stop.
+## What it's like
 
-## Requirements
+Open Livepaper and you get a gallery that feels like a TV home screen. The wallpaper you're pointing at plays big across the top. Rows of others wait below, sorted into Space, Nature, Abstract, Retro, and Minimal. Find one you like and click **Set as Wallpaper**.
 
-- macOS 26 or later
-- Xcode 27.2 or later to build from source
+Many of them react to you. Stars steer toward your mouse, fireflies scatter from it, lava blobs follow it around. Clicks still go to your desktop, so nothing gets in the way of your work.
 
-## Build
+<p>
+  <img src="docs/images/gallery-glyph-rain.jpg" width="49%" alt="Glyph Rain in the gallery">
+  <img src="docs/images/gallery-lava-lamp.jpg" width="49%" alt="Lava Lamp in the gallery">
+</p>
 
-```sh
-git clone https://github.com/onmyway133/livepaper.git
-cd livepaper
-open Livepaper.xcodeproj
-```
+Make one your own with **Customize**: change the colors, the speed, how many stars or raindrops there are. You see each change as you make it.
 
-Choose the Livepaper scheme and run. The project uses two Swift packages, [SFSafeSymbols](https://github.com/SFSafeSymbols/SFSafeSymbols) and [LaunchAtLogin-Modern](https://github.com/sindresorhus/LaunchAtLogin-Modern), which Xcode fetches on its own. To run it from your own account, set your team under Signing & Capabilities.
+## Kind to your Mac
 
-From the command line:
+A wallpaper you can't see shouldn't use your battery. Livepaper pauses on its own when an app fills the screen, when you're on battery, in Low Power Mode, and while your Mac is locked or asleep.
 
-```sh
-xcodebuild -project Livepaper.xcodeproj -scheme Livepaper -configuration Debug -derivedDataPath build/DerivedData build
-```
+## Bring your own
 
-## How it works
+Drop a web page, a video, a GIF, or a picture onto the gallery, or paste a web address. Each display can have its own wallpaper, or they can all share one.
 
-Each display gets a borderless window at the desktop level, behind your icons. Web wallpapers load in a `WKWebView` from a private URL scheme that can only read the wallpaper's own folder. Videos play with `AVPlayerLooper`.
+## The lock screen
 
-Livepaper pauses a page by holding back its animation frames and pausing its media, so a paused wallpaper uses almost no CPU or GPU.
+macOS doesn't let apps animate the lock screen. So Livepaper saves a still frame of your wallpaper as your desktop picture, and macOS shows that when the Mac is locked. Stop Livepaper and your old picture comes back.
 
-A wallpaper is a folder with a `LivelyInfo.json` file that names its entry page or video, and an optional `LivelyProperties.json` that lists its settings. See [CONTRIBUTING.md](CONTRIBUTING.md) for the format.
+## Add your wallpaper to the gallery
 
-## Project layout
+The gallery lives in this repository, and anyone can add to it. Make a wallpaper with HTML, CSS, a shader, or a video, then open a pull request. Once it's merged, everyone sees it in the **Online** tab. [Here's how](CONTRIBUTING.md).
 
-```
-Livepaper/            the app
-  App/                app entry, menu bar, command line jobs
-  Features/           Home (gallery), Customize, Settings, MenuBar
-  Library/            models, the desktop engine, services, shared views
-Wallpapers/           the gallery: one folder per wallpaper
-catalog.json          generated list of the gallery, read by the app
-scripts/              catalog builder, thumbnail renderer
-```
+Stuck for an idea? There's a [list of things we'd love to see](docs/ideas.md).
 
-## Contributing
+## Get it
 
-Wallpapers, bug fixes, and ideas are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Livepaper needs macOS 26 or later. There's no download yet, so for now [build it with Xcode](docs/building.md). It only takes a minute.
+
+## Learn more
+
+- [Making a wallpaper](docs/wallpaper-format.md): the files, the settings, and how your page talks to Livepaper
+- [Wallpaper ideas](docs/ideas.md): animations and CSS techniques worth trying
+- [Building and how it works](docs/building.md): for anyone who wants to read or change the code
 
 ## License
 
-The app is licensed under the [GNU Affero General Public License v3.0](LICENSE). Each wallpaper carries its own license in its `LivelyInfo.json`; the ones made for Livepaper are MIT.
+Livepaper is licensed under the [GNU AGPL v3](LICENSE). Each wallpaper has its own license, listed in its folder. The ones that come with Livepaper are MIT.
