@@ -70,6 +70,10 @@ enum CommandLineJob {
         let size = CGSize(width: 1440, height: 900)
         let state = AppState.shared
         ThumbnailCache.shared.preload(WallpaperLibrary.shared.wallpapers)
+        if let id = ProcessInfo.processInfo.environment["LIVEPAPER_SNAPSHOT_PLAYING"] {
+            // Only the interface shows it as playing: no desktop windows, no desktop picture, nothing saved.
+            DesktopEngine.shared.showAsPlayingForSnapshot(id)
+        }
         if let id = ProcessInfo.processInfo.environment["LIVEPAPER_FOCUS"] {
             state.focusedID = id
         }

@@ -25,6 +25,8 @@ final class DesktopEngine {
 
     let monitor = PlaybackMonitor()
 
+    /// Off only in snapshot mode, so a pretend "playing" state never reaches the saved assignment.
+    @ObservationIgnored private var savesAssignment = true
     @ObservationIgnored private var windows: [String: DesktopWindow] = [:]
     @ObservationIgnored private var mouseMonitors: [Any] = []
     @ObservationIgnored private var lastMouseEvent = Date.distantPast
@@ -107,6 +109,23 @@ final class DesktopEngine {
             NSScreen.screens.forEach(LockScreenService.restoreOriginal(for:))
         }
         reload()
+    }
+
+    /// Takes one wallpaper off every screen that shows it, leaving other screens alone.
+    func stop(wallpaperID: String) {
+        let screens = NSScreen.screens.filter { self.wallpaperID(for: $0) == wallpaperID }
+        if screens.count == NSScreen.screens.count {
+            stop()
+        } else {
+            screens.forEach { stop(on: $0) }
+        }
+    }
+
+    /// Snapshot mode only: shows a wallpaper as playing in the interface, without desktop windows,
+    /// without a new desktop picture, and without saving it.
+    func showAsPlayingForSnapshot(_ wallpaperID: String) {
+        savesAssignment = false
+        assignment = Assignment(all: wallpaperID, screens: [:])
     }
 
     func togglePause() {
@@ -231,6 +250,7 @@ final class DesktopEngine {
     // MARK: Save
 
     private func save() {
+        guard savesAssignment else { return }
         if let data = try? JSONEncoder().encode(assignment) {
             UserDefaults.standard.set(data, forKey: Self.assignmentKey)
         }
