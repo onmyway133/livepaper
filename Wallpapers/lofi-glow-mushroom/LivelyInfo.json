@@ -1,0 +1,21 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Glow Mushroom",
+  "Desc": "A glowing mushroom and little flowers light up a dark forest floor.",
+  "Author": "IndieGoodies",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 7,
+  "FileName": "video.mp4",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "lofi",
+    "mushroom",
+    "forest",
+    "night"
+  ],
+  "Version": 1,
+  "Category": "Video"
+}

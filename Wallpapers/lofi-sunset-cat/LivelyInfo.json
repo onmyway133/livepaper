@@ -1,0 +1,21 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Sunset Cat",
+  "Desc": "A cat sits on a fence and watches a pink sunset while the clouds drift by.",
+  "Author": "IndieGoodies",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 7,
+  "FileName": "video.mp4",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "lofi",
+    "cat",
+    "sunset",
+    "cozy"
+  ],
+  "Version": 1,
+  "Category": "Video"
+}

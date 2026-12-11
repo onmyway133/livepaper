@@ -127,6 +127,30 @@
       ]
     },
     {
+      "id": "lofi-fireplace",
+      "title": "Fireplace",
+      "description": "A sunny living room with a crackling fire, armchairs and shelves of books.",
+      "author": "IndieGoodies",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Video",
+      "tags": [
+        "lofi",
+        "fireplace",
+        "cozy",
+        "room"
+      ],
+      "type": 7,
+      "fileName": "video.mp4",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "thumbnail.jpg",
+        "video.mp4"
+      ]
+    },
+    {
       "id": "flow-field",
       "title": "Flow Field",
       "description": "Thousands of particles ride invisible currents and leave silky trails. The pointer stirs a whirlpool.",
@@ -179,6 +203,30 @@
       ]
     },
     {
+      "id": "lofi-glow-mushroom",
+      "title": "Glow Mushroom",
+      "description": "A glowing mushroom and little flowers light up a dark forest floor.",
+      "author": "IndieGoodies",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Video",
+      "tags": [
+        "lofi",
+        "mushroom",
+        "forest",
+        "night"
+      ],
+      "type": 7,
+      "fileName": "video.mp4",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "thumbnail.jpg",
+        "video.mp4"
+      ]
+    },
+    {
       "id": "glyph-rain",
       "title": "Glyph Rain",
       "description": "Columns of glowing characters fall like digital rain.",
@@ -200,6 +248,30 @@
         "LivelyProperties.json",
         "index.html",
         "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "lofi-lakeside",
+      "title": "Lakeside Studio",
+      "description": "A plant-filled studio with a stove, a piano and a misty lake outside.",
+      "author": "IndieGoodies",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Video",
+      "tags": [
+        "lofi",
+        "lake",
+        "cozy",
+        "room"
+      ],
+      "type": 7,
+      "fileName": "video.mp4",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "thumbnail.jpg",
+        "video.mp4"
       ]
     },
     {
@@ -279,6 +351,30 @@
       ]
     },
     {
+      "id": "lofi-night-train",
+      "title": "Night Train",
+      "description": "A quiet ride home: warm tea, a train window and city lights sliding past.",
+      "author": "IndieGoodies",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Video",
+      "tags": [
+        "lofi",
+        "train",
+        "night",
+        "city"
+      ],
+      "type": 7,
+      "fileName": "video.mp4",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "thumbnail.jpg",
+        "video.mp4"
+      ]
+    },
+    {
       "id": "ocean-dusk",
       "title": "Ocean Dusk",
       "description": "Layers of sea roll toward you under a low sun, with light glinting on every wave.",
@@ -326,6 +422,31 @@
         "LivelyProperties.json",
         "index.html",
         "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "lofi-rainy-study",
+      "title": "Rainy Study",
+      "description": "A girl in headphones hugs her cat by the window while rain falls on the city at night.",
+      "author": "IndieGoodies",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Video",
+      "tags": [
+        "lofi",
+        "rain",
+        "night",
+        "cat",
+        "cozy"
+      ],
+      "type": 7,
+      "fileName": "video.mp4",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "thumbnail.jpg",
+        "video.mp4"
       ]
     },
     {
@@ -380,6 +501,31 @@
       ]
     },
     {
+      "id": "lofi-snowy-cabin",
+      "title": "Snowy Cabin",
+      "description": "A warm cabin with a fire going and snowy mountains outside the window.",
+      "author": "IndieGoodies",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Video",
+      "tags": [
+        "lofi",
+        "snow",
+        "cabin",
+        "fireplace",
+        "cozy"
+      ],
+      "type": 7,
+      "fileName": "video.mp4",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "thumbnail.jpg",
+        "video.mp4"
+      ]
+    },
+    {
       "id": "soft-blobs",
       "title": "Soft Blobs",
       "description": "Blurred shapes drift, morph and blend into each other. Made with CSS only.",
@@ -401,6 +547,30 @@
         "LivelyProperties.json",
         "index.html",
         "thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "lofi-sunset-cat",
+      "title": "Sunset Cat",
+      "description": "A cat sits on a fence and watches a pink sunset while the clouds drift by.",
+      "author": "IndieGoodies",
+      "license": "MIT",
+      "source": "https://github.com/onmyway133/livepaper",
+      "category": "Video",
+      "tags": [
+        "lofi",
+        "cat",
+        "sunset",
+        "cozy"
+      ],
+      "type": 7,
+      "fileName": "video.mp4",
+      "thumbnail": "thumbnail.jpg",
+      "version": 1,
+      "files": [
+        "LivelyInfo.json",
+        "thumbnail.jpg",
+        "video.mp4"
       ]
     },
     {

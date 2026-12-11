@@ -1,0 +1,21 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Night Train",
+  "Desc": "A quiet ride home: warm tea, a train window and city lights sliding past.",
+  "Author": "IndieGoodies",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 7,
+  "FileName": "video.mp4",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "lofi",
+    "train",
+    "night",
+    "city"
+  ],
+  "Version": 1,
+  "Category": "Video"
+}

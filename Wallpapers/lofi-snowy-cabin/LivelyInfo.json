@@ -1,0 +1,22 @@
+{
+  "AppVersion": "livepaper",
+  "Title": "Snowy Cabin",
+  "Desc": "A warm cabin with a fire going and snowy mountains outside the window.",
+  "Author": "IndieGoodies",
+  "License": "MIT",
+  "Contact": "https://github.com/onmyway133/livepaper",
+  "Type": 7,
+  "FileName": "video.mp4",
+  "Arguments": "",
+  "IsAbsolutePath": false,
+  "Thumbnail": "thumbnail.jpg",
+  "Tags": [
+    "lofi",
+    "snow",
+    "cabin",
+    "fireplace",
+    "cozy"
+  ],
+  "Version": 1,
+  "Category": "Video"
+}
