@@ -5,5 +5,26 @@
         <link>https://github.com/onmyway133/livepaper</link>
         <description>Updates for Livepaper</description>
         <language>en</language>
+        <item>
+            <title>1.0.0</title>
+            <description><![CDATA[
+<ul>
+  <li>19 living wallpapers to start, from a black hole and northern lights to a lava lamp and rain on a city at night</li>
+  <li>Browse them like a TV home screen: the one you point at plays live</li>
+  <li>Change colors, speed and density, and see each change as you make it</li>
+  <li>Interactive wallpapers follow your mouse, and clicks still reach your desktop</li>
+  <li>Pauses when an app fills the screen, on battery, in Low Power Mode and while your Mac is locked</li>
+  <li>One wallpaper on every display, or a different one on each</li>
+  <li>Bring your own web pages, videos, GIFs and pictures</li>
+  <li>Add community wallpapers from the Online tab</li>
+  <li>Stop anytime and get your old desktop picture back</li>
+</ul>
+]]></description>
+            <pubDate>Fri, 11 Dec 2026 09:49:11 +0100</pubDate>
+            <sparkle:version>1</sparkle:version>
+            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/onmyway133/livepaper/releases/download/1.0.0/Livepaper.zip" length="8026279" type="application/octet-stream" sparkle:edSignature="ZERAIJs7gjRVwhmRsf8Mt437h/u160k10JqRPhRV5G0/Cx4yl6AikQ6ngKjubSFlksGunLR7Xe3jCgs+t9H0AQ=="/>
+        </item>
     </channel>
 </rss>
