@@ -12,6 +12,9 @@ struct TopBar: View {
             HStack(spacing: 12) {
                 tabs
                 search
+                if engine.isRunning {
+                    NowPlayingButton()
+                }
                 actions
             }
         }
@@ -58,17 +61,6 @@ struct TopBar: View {
 
     private var actions: some View {
         HStack(spacing: 8) {
-            if engine.isRunning {
-                Button {
-                    engine.togglePause()
-                } label: {
-                    Image(systemSymbol: engine.isPausedByUser ? .playFill : .pauseFill)
-                        .frame(width: 16, height: 16)
-                }
-                .help(engine.isPausedByUser ? "Resume wallpapers" : "Pause wallpapers")
-                .accessibilityLabel(engine.isPausedByUser ? "Resume wallpapers" : "Pause wallpapers")
-            }
-
             Menu {
                 Button("Import Files…") { state.isImporting = true }
                 Button("Add Web Page…") { state.isAddingWebAddress = true }
