@@ -58,6 +58,21 @@ final class AppState {
             do {
                 let local = try await WallpaperLibrary.shared.download(wallpaper)
                 DesktopEngine.shared.set(local, on: screen)
+            } catch is CancellationError {
+                // Already downloading: the first click finishes the job.
+            } catch {
+                errorMessage = "\(wallpaper.title) couldn't be downloaded. Check your connection and try again."
+            }
+        }
+    }
+
+    /// Downloads a catalog wallpaper into the library without putting it on the desktop.
+    func download(_ wallpaper: Wallpaper) {
+        Task {
+            do {
+                _ = try await WallpaperLibrary.shared.download(wallpaper)
+            } catch is CancellationError {
+                // Already downloading.
             } catch {
                 errorMessage = "\(wallpaper.title) couldn't be downloaded. Check your connection and try again."
             }

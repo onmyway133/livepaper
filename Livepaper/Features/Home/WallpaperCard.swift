@@ -11,6 +11,7 @@ struct WallpaperCard: View {
     var onFocus: () -> Void = {}
     var onSelect: () -> Void = {}
     var onApply: () -> Void = {}
+    var onDownload: () -> Void = {}
 
     @State private var isHovered = false
     @State private var tilt = CGSize.zero
@@ -37,12 +38,11 @@ struct WallpaperCard: View {
             onApply()
             return .handled
         }
-        .onTapGesture(count: 2, perform: onApply)
         .onTapGesture(perform: onSelect)
         .contextMenu { WallpaperMenuItems(wallpaper: wallpaper) }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
-        .accessibilityHint("Double-click to set as wallpaper")
+        .accessibilityHint(wallpaper.isLocal ? "Click to set as wallpaper" : "Click to download and set as wallpaper")
     }
 
     private var artwork: some View {
@@ -104,8 +104,15 @@ struct WallpaperCard: View {
             if isActive {
                 Badge(symbol: .checkmarkCircleFill, text: "On Desktop", isProminent: true)
             }
-            if !wallpaper.isLocal {
-                Badge(symbol: .icloudAndArrowDown, text: nil)
+            if !wallpaper.isLocal && !isDownloading {
+                Button(action: onDownload) {
+                    Image(systemSymbol: .icloudAndArrowDown)
+                }
+                .buttonStyle(.glass)
+                .buttonBorderShape(.circle)
+                .controlSize(.small)
+                .help("Download to this Mac")
+                .accessibilityLabel("Download")
             }
             if wallpaper.isInteractive {
                 Badge(symbol: .pointerArrowRays, text: nil)

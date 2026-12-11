@@ -100,6 +100,8 @@ final class WallpaperLibrary {
     /// Downloads a catalog wallpaper into the library, then returns its local copy.
     func download(_ wallpaper: Wallpaper) async throws -> Wallpaper {
         guard case .remote(let files) = wallpaper.origin else { return wallpaper }
+        // A second click while it downloads shouldn't start another copy.
+        guard !downloading.contains(wallpaper.id) else { throw CancellationError() }
         downloading.insert(wallpaper.id)
         defer { downloading.remove(wallpaper.id) }
 

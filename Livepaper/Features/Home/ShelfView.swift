@@ -31,7 +31,8 @@ struct ShelfView: View {
                             isDownloading: library.downloading.contains(wallpaper.id),
                             onFocus: { state.focus(wallpaper) },
                             onSelect: { onSelect(wallpaper) },
-                            onApply: { state.apply(wallpaper) }
+                            onApply: { state.apply(wallpaper) },
+                            onDownload: { state.download(wallpaper) }
                         )
                     }
                 }
@@ -64,7 +65,8 @@ struct ResultsGrid: View {
                     isDownloading: library.downloading.contains(wallpaper.id),
                     onFocus: { state.focus(wallpaper) },
                     onSelect: { onSelect(wallpaper) },
-                    onApply: { state.apply(wallpaper) }
+                    onApply: { state.apply(wallpaper) },
+                    onDownload: { state.download(wallpaper) }
                 )
             }
         }

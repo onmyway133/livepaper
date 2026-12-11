@@ -22,26 +22,25 @@ struct HomeView: View {
                     .opacity(backdropOpacity(heroHeight: heroHeight))
                     .scaleEffect(1 + min(scrollOffset, 400) / 4000, anchor: .top)
 
-                ScrollViewReader { reader in
-                    ScrollView(.vertical) {
-                        VStack(alignment: .leading, spacing: 0) {
-                            Color.clear.frame(height: 0).id(ScrollAnchor.top)
-                            hero(height: heroHeight)
-                            content { wallpaper in
-                                state.focus(wallpaper, immediately: true)
-                                withAnimation(.smooth(duration: 0.5)) {
-                                    reader.scrollTo(ScrollAnchor.top, anchor: .top)
-                                }
+                ScrollView(.vertical) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        hero(height: heroHeight)
+                        // A click sets the wallpaper (downloading it first when it's online),
+                        // the way picking a desktop picture works, and keeps the shelf in place.
+                        content { wallpaper in
+                            state.focus(wallpaper, immediately: true)
+                            if !engine.activeIDs.contains(wallpaper.id) {
+                                state.apply(wallpaper)
                             }
-                            .padding(.bottom, 48)
                         }
+                        .padding(.bottom, 48)
                     }
-                    .scrollIndicators(.hidden)
-                    .onScrollGeometryChange(for: CGFloat.self) { geometry in
-                        geometry.contentOffset.y + geometry.contentInsets.top
-                    } action: { _, offset in
-                        scrollOffset = offset
-                    }
+                }
+                .scrollIndicators(.hidden)
+                .onScrollGeometryChange(for: CGFloat.self) { geometry in
+                    geometry.contentOffset.y + geometry.contentInsets.top
+                } action: { _, offset in
+                    scrollOffset = offset
                 }
 
                 TopBar()
@@ -199,10 +198,6 @@ struct HomeView: View {
 
     private var importTypes: [UTType] {
         [.folder, .zip, .movie, .mpeg4Movie, .quickTimeMovie, .gif, .image, .html]
-    }
-
-    private enum ScrollAnchor {
-        static let top = "top"
     }
 }
 
