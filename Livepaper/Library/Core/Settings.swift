@@ -4,14 +4,14 @@ import SwiftUI
 final class Settings: ObservableObject {
     static let shared = Settings()
 
-    /// Pause wallpapers while an app fills the screen, so games and videos get the GPU.
-    @AppStorage("playback.pauseWhenCovered") var pauseWhenCovered = true
+    /// Pause wallpapers while an app fills the screen, so games and videos get the GPU. Off by default.
+    @AppStorage("playback.pauseWhenCovered") var pauseWhenCovered = false
 
-    /// Pause wallpapers while the Mac runs on battery.
-    @AppStorage("playback.pauseOnBattery") var pauseOnBattery = true
+    /// Pause wallpapers while the Mac runs on battery. Off by default.
+    @AppStorage("playback.pauseOnBattery") var pauseOnBattery = false
 
-    /// Pause wallpapers while Low Power Mode is on.
-    @AppStorage("playback.pauseInLowPowerMode") var pauseInLowPowerMode = true
+    /// Pause wallpapers while Low Power Mode is on. Off by default.
+    @AppStorage("playback.pauseInLowPowerMode") var pauseInLowPowerMode = false
 
     /// Forward mouse movement to interactive web wallpapers.
     @AppStorage("playback.followMouse") var followMouse = true

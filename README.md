@@ -21,7 +21,7 @@ Make one your own with **Customize**: change the colors, the speed, how many sta
 
 ## Kind to your Mac
 
-A wallpaper you can't see shouldn't use your battery. Livepaper pauses on its own when an app fills the screen, when you're on battery, in Low Power Mode, and while your Mac is locked or asleep.
+Livepaper pauses while your Mac is locked or asleep. In Settings you can also pause it when an app fills the screen, on battery, or in Low Power Mode.
 
 ## Bring your own
 
