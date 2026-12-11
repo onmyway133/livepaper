@@ -7,7 +7,8 @@ struct TopBar: View {
     private var engine: DesktopEngine { .shared }
 
     var body: some View {
-        GlassEffectContainer(spacing: 12) {
+        // Spacing below the gaps between controls, so each one stays its own capsule instead of merging.
+        GlassEffectContainer(spacing: 2) {
             HStack(spacing: 12) {
                 tabs
                 search
@@ -17,7 +18,7 @@ struct TopBar: View {
     }
 
     private var tabs: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 8) {
             ForEach(AppState.Tab.allCases) { tab in
                 if tab == state.tab {
                     Button(tab.title) { select(tab) }
