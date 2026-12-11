@@ -6,6 +6,20 @@
         <description>Updates for Livepaper</description>
         <language>en</language>
         <item>
+            <title>1.0.2</title>
+            <description><![CDATA[
+<ul>
+  <li>Wallpapers keep playing on battery, in Low Power Mode and when an app fills the screen, so you see them move right away</li>
+  <li>Prefer to save power? Turn on pausing for any of these in Settings</li>
+</ul>
+]]></description>
+            <pubDate>Fri, 11 Dec 2026 15:29:17 +0100</pubDate>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/onmyway133/livepaper/releases/download/1.0.2/Livepaper.zip" length="32582233" type="application/octet-stream" sparkle:edSignature="IEgs2Upv+bNVNySseP+gqF1BM/Xt1geuQiIZGR+tJvKLt07M195zXS1ylcW9Iv5R8rPToWuA+vvIPzJRRMoGDA=="/>
+        </item>
+        <item>
             <title>1.0.1</title>
             <description><![CDATA[
 <ul>
