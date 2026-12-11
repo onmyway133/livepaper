@@ -23,6 +23,12 @@
       "version": {
         "up-to-next-major-version": "1.1.0",
       },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/sparkle-project/Sparkle",
+      "version": {
+        "up-to-next-major-version": "2.10.1",
+      },
     },
   ],
   "files": [
@@ -61,6 +67,10 @@
           "package": "SFSafeSymbols",
           "product-name": "SFSafeSymbols",
           "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "Sparkle",
+          "product-name": "Sparkle",
+          "build-phase": { "build-phase": "frameworks" },
         },
       ],
       "build-settings": {
@@ -69,6 +79,7 @@
         "ENABLE_HARDENED_RUNTIME": "YES",
         "ENABLE_USER_SCRIPT_SANDBOXING": "NO",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Config/Info.plist",
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.entertainment",
         "INFOPLIST_KEY_NSHumanReadableCopyright": "Free and open source under the AGPL 3.0",

@@ -92,6 +92,19 @@ private struct GeneralPane: View {
                     Text("Pause, shuffle, and open the gallery from the menu bar.")
                 }
             }
+            Section("Updates") {
+                Toggle(isOn: UpdaterService.shared.automaticallyChecksForUpdates) {
+                    Text("Check for updates automatically")
+                    Text("New versions download from GitHub. You choose when to install them.")
+                }
+                LabeledContent("Latest version") {
+                    Button("Check Now") {
+                        UpdaterService.shared.checkForUpdates()
+                    }
+                    .buttonStyle(.glass)
+                    .buttonBorderShape(.capsule)
+                }
+            }
             Section("Gallery") {
                 Toggle(isOn: $settings.refreshGalleryOnLaunch) {
                     Text("Check for new wallpapers")

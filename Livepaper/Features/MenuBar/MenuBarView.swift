@@ -39,6 +39,9 @@ struct MenuBarView: View {
             Text("Settings…")
         }
         .keyboardShortcut(",")
+        Button("Check for Updates…") {
+            UpdaterService.shared.checkForUpdates()
+        }
         Divider()
         Button("Quit Livepaper") {
             NSApp.terminate(nil)
@@ -57,6 +60,11 @@ struct MenuBarView: View {
 /// Menu commands for the app menu bar.
 struct LivepaperCommands: Commands {
     var body: some Commands {
+        CommandGroup(after: .appInfo) {
+            Button("Check for Updates…") {
+                UpdaterService.shared.checkForUpdates()
+            }
+        }
         CommandGroup(replacing: .newItem) {
             Button("Import Files…") {
                 AppState.shared.isImporting = true

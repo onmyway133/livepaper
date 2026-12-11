@@ -14,6 +14,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         DesktopEngine.shared.start()
+        UpdaterService.shared.start()
         if Settings.shared.refreshGalleryOnLaunch {
             Task { await library.refreshCatalog() }
         }
